@@ -1,0 +1,33 @@
+Design and Analysis of Keystroke Logging Techniques and Detection Mechanisms in Python
+Course: Python with Programming (01CT1309) — Phase-1 & Phase-2 Project
+Institution: Marwadi University — Department of Information and Communication Technology (I.C.T.)
+Student: Hitesh Vaghela J. (92610133022)
+Overview
+
+This repository contains the Phase-1 and Phase-2 implementations and technical documentation for a dual-perspective study on user-space input event hooking, thread-safe transient log disposal, and host-based behavioral detection in Python.
+
+Phase-1 (main.py): Demonstrates a non-blocking pynput.keyboard input listener with ISO-timestamped logging (YYYY-MM-DD HH:MM:SS), threading.Lock synchronization, and a recurring 20-second daemon cleanup timer (threading.Timer) that falls back to zero-byte truncation when Windows or cloud-synced folders (such as OneDrive) hold an active file lock.
+Phase-2 (detector.py): Demonstrates host-based behavioral auditing using psutil to inspect active processes for input-hooking signatures, high-frequency small-byte disk write patterns, allowlisted utilities, transient log state (keylog.txt), and alert logging to defender_alerts.log.
+
+Project Structure
+main.py — Phase-1 asynchronous input listener and 20-second thread-safe log cleanup script.
+
+detector.py — Phase-2 process, disk I/O, and script text mechnism application purpose.
+
+Phase1_Phase2_Project_Report_Hitesh_Vaghela-v4.docx — Complete Phase-1 and Phase-2 technical report.
+
+.gitignore — Excludes temporary logs, cache files, and local environment artifacts.
+
+Setup & Usage
+
+Install the required Python packages:
+pip install pynput psutil
+Run the Phase-1 listener in a controlled lab or local testing environment (press Esc to stop and trigger final cleanup):
+
+python main.py
+
+Run the Phase-2 behavioral detector to monitor active processes and log alerts to defender_alerts.log:
+
+python detector.py
+Responsible Use Notice
+These scripts are intended strictly for educational coursework, controlled lab testing, defensive security analysis, and authorized diagnostics. Only run them on systems you own or have explicit permission to test.
